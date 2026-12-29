@@ -1,0 +1,101 @@
+```html
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little World 2027</title>
+<style>
+body {
+margin:0;
+font-family:Arial;
+text-align:center;
+color:white;
+background:linear-gradient(135deg,#21152f,#75415e,#d49b86);
+}
+header{padding:40px 15px}
+h1{color:#ffe0a3;font-size:40px}
+.card{
+max-width:500px;
+margin:20px auto;
+padding:25px;
+border:1px solid #f6d99a;
+border-radius:25px;
+background:#ffffff18;
+}
+.family{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:18px;
+font-size:48px;
+margin:30px 0;
+}
+.person{animation:float 2s infinite ease-in-out}
+@keyframes float{
+50%{transform:translateY(-12px)}
+}
+button{
+border:none;
+border-radius:12px;
+padding:13px 20px;
+margin:7px;
+background:#f6d99a;
+color:#39233c;
+font-size:16px;
+}
+#story{font-size:20px;line-height:2;min-height:100px}
+</style>
+</head>
+<body>
+<header>
+<h1>Our Little World ❤️</h1>
+<h2>Notre petite famille</h2>
+<p>✨ 2027 ✨</p>
+</header>
+<div class="card">
+<h2>Bienvenue dans notre monde</h2>
+<div class="family">
+<span class="person">👩</span>
+<span class="person">👨</span>
+<span class="person">👧</span>
+<span class="person">👧</span>
+<span class="person">👶</span>
+</div>
+<p>عالمنا الصغير، حكايتنا الكبيرة ❤️</p>
+<div id="story">
+Chaque famille a une belle histoire...
+<br>
+كل عائلة عندها حكاية جميلة...
+</div>
+<button onclick="next()">المشهد التالي 🎬</button>
+<button onclick="speak()">🔊 استمع بالفرنسية</button>
+<button onclick="speechSynthesis.cancel()">إيقاف الصوت</button>
+</div>
+<script>
+let scenes=[
+["Une maman pleine d'amour et de tendresse.","أم مليئة بالحب والحنان."],
+["Un papa qui fait partie de notre histoire.","أب هو جزء من حكايتنا."],
+["Une fille qui apporte la joie.","ابنة تجلب الفرحة."],
+["Une autre fille avec son joli caractère.","وابنة أخرى بشخصيتها الجميلة."],
+["Le petit trésor de la famille.","الكنز الصغير للعائلة."],
+["Ensemble, nous sommes un monde rempli d'amour.","معاً نحن عالم مليء بالحب."],
+["Bonne année 2027 à notre famille !","سنة سعيدة 2027 لعائلتنا!"]
+];
+let i=0;
+function next(){
+i=(i+1)%scenes.length;
+document.getElementById("story").innerHTML=scenes[i][0]+"<br><br>"+scenes[i][1];
+}
+function speak(){
+speechSynthesis.cancel();
+let voice=new SpeechSynthesisUtterance(scenes[i][0]);
+voice.lang="fr-FR";
+voice.rate=0.85;
+speechSynthesis.speak(voice);
+}
+</script>
+</body>
+</html>
+```
